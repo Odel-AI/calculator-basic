@@ -91,5 +91,5 @@ MIT
 
 ## Links
 
-- [GitHub Repository](https://github.com/odel-ai/calculator-basic)
+- [GitHub Repository](https://github.com/Odel-AI/calculator-basic)
 - [Odel Platform](https://odel.app)

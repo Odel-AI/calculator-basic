@@ -1,12 +1,13 @@
-import { defineWorkersConfig } from '@cloudflare/vitest-pool-workers/config';
+import { defineConfig } from 'vitest/config';
 
-export default defineWorkersConfig({
+// The module's `fetch` handler uses web-standard Request/Response, so the MCP
+// transport runs end-to-end in a plain Node environment — which also sidesteps
+// vitest-pool-workers' miniflare CJS shim choking on ajv (pulled transitively by
+// @modelcontextprotocol/sdk). The real workerd bundle is validated by
+// `wrangler deploy --dry-run` and by the live chat → mcp-proxy → module flow.
+export default defineConfig({
   test: {
     globals: true,
-    poolOptions: {
-      workers: {
-        wrangler: { configPath: './wrangler.toml' }
-      }
-    }
+    environment: 'node'
   }
 });
